@@ -7,6 +7,7 @@ using IranSMS.Infrastructure;
 using IranSMS.Providers.IpPanel;
 using IranSMS.Providers.MeliPayamak;
 using IranSMS.Providers.SmsIr;
+using IranSMS.Providers.FarazSms;
 
 namespace IranSMS
 {
@@ -65,6 +66,15 @@ namespace IranSMS
             SmsHttpClientOptions? httpOptions = null)
         {
             return new BaleMessageProvider(options, httpClient, httpOptions);
+        }
+
+        /// <summary>Creates a Bale messenger provider.</summary>
+        public static ISmsProvider FarazSms(
+            FarazSmsOptions options,
+            HttpClient? httpClient = null,
+            SmsHttpClientOptions? httpOptions = null)
+        {
+            return new FarazSmsProvider(options, httpClient, httpOptions);
         }
     }
 }

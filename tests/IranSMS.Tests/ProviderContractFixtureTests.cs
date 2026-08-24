@@ -8,6 +8,7 @@ using IranSMS.Providers.Kavenegar;
 using IranSMS.Providers.MeliPayamak;
 using IranSMS.Providers.SmsIr;
 using IranSMS.Models;
+using IranSMS.Providers.FarazSms;
 
 namespace IranSMS.Tests;
 
@@ -40,6 +41,12 @@ public sealed class ProviderContractFixtureTests
                 new GhasedakOptions { ApiKey = "test-key", SenderNumber = "3000" }, client),
             "ghasedak",
             "ghasedak-123");
+        await AssertAcceptedAsync(
+            "FarazSms/send-success.json",
+            client => new FarazSmsProvider(
+                new FarazSmsOptions { ApiKey = "test-key", SenderNumber = "3000", NumberFormat = FarazSmsNumberFormat.English }, client),
+            "farazsms",
+            "farazsms-123");
         await AssertAcceptedAsync(
             "MeliPayamak/send-success.json",
             client => new MeliPayamakSmsProvider(
