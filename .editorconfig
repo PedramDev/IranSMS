@@ -1,0 +1,67 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.{cs,csproj,props,targets}]
+indent_style = space
+indent_size = 4
+
+[*.cs]
+dotnet_sort_system_directives_first = true
+csharp_style_namespace_declarations = block_scoped:silent
+csharp_style_var_for_built_in_types = false:silent
+csharp_style_var_when_type_is_apparent = false:silent
+csharp_style_var_elsewhere = false:silent
+
+# Public API and documentation are release gates.
+dotnet_diagnostic.CS1591.severity = error
+# Compiled compatibility is enforced by PackageValidation; source API drift is checked by eng/api-contract.py.
+
+
+# These modernization rules recommend APIs that are unavailable on net462/netstandard2.0.
+# The package intentionally keeps one source surface across legacy and modern TFMs.
+dotnet_diagnostic.CA1510.severity = none
+dotnet_diagnostic.CA1512.severity = none
+dotnet_diagnostic.CA1513.severity = none
+dotnet_diagnostic.CA1845.severity = none
+dotnet_diagnostic.CA1865.severity = none
+dotnet_diagnostic.CA2249.severity = none
+dotnet_diagnostic.IDE0028.severity = none
+dotnet_diagnostic.IDE0290.severity = none
+dotnet_diagnostic.IDE0300.severity = none
+dotnet_diagnostic.IDE0301.severity = none
+dotnet_diagnostic.IDE0305.severity = none
+
+# High-value correctness and resource rules.
+dotnet_diagnostic.CA1062.severity = error
+dotnet_diagnostic.CA2000.severity = error
+dotnet_diagnostic.CA2007.severity = error
+dotnet_diagnostic.CA2012.severity = error
+dotnet_diagnostic.CA2016.severity = error
+dotnet_diagnostic.CA2200.severity = error
+dotnet_diagnostic.CA2213.severity = error
+dotnet_diagnostic.CA5394.severity = error
+
+[tests/**/*.cs]
+# Test methods intentionally use underscore-separated behavior names for readability.
+dotnet_diagnostic.CA1707.severity = none
+# Test fixtures frequently pass short-lived constant arrays; caching them reduces clarity without production benefit.
+dotnet_diagnostic.CA1861.severity = none
+# Test helpers transfer disposable ownership to HttpClient/providers and intentionally assert disposal paths.
+# Keep CA2000 strict for src/**, but avoid false positives in test-only infrastructure.
+dotnet_diagnostic.CA2000.severity = none
+dotnet_diagnostic.CA2007.severity = none
+dotnet_diagnostic.CS1591.severity = none
+# Collection-expression suggestions are style-only and make cross-target test fixtures less explicit.
+dotnet_diagnostic.IDE0028.severity = none
+dotnet_diagnostic.IDE0300.severity = none
+dotnet_diagnostic.IDE0301.severity = none
+dotnet_diagnostic.IDE0305.severity = none
+
+[samples/**/*.cs]
+dotnet_diagnostic.CA2007.severity = none
+dotnet_diagnostic.CS1591.severity = none

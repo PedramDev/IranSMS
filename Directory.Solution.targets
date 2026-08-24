@@ -1,0 +1,8 @@
+<Project>
+  <Target Name="AssertEveryProjectWasAudited"
+          AfterTargets="Restore"
+          Condition="'$(CI)' == 'true' and '$(RestoreProjectCount)' != ''">
+    <Error Condition="'$(RestoreProjectsAuditedCount)' != '$(RestoreProjectCount)'"
+           Text="NuGet restore did not audit every project. Expected $(RestoreProjectCount), audited $(RestoreProjectsAuditedCount)." />
+  </Target>
+</Project>

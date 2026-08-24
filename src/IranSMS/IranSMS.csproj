@@ -1,0 +1,48 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net462;netstandard2.0;net8.0;net10.0</TargetFrameworks>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <CheckEolTargetFramework>false</CheckEolTargetFramework>
+    <EnablePackageValidation>true</EnablePackageValidation>
+    <ApiCompatEnableRuleAttributesMustMatch>true</ApiCompatEnableRuleAttributesMustMatch>
+    <ApiCompatEnableRuleCannotChangeParameterName>true</ApiCompatEnableRuleCannotChangeParameterName>
+
+    <AssemblyName>IranSMS</AssemblyName>
+    <RootNamespace>IranSMS</RootNamespace>
+    <Product>IranSMS</Product>
+    <PackageId>IranSMS</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>PedramDev</Authors>
+    <Description>A production-hardened, provider-neutral .NET SDK for Iranian SMS gateways with asynchronous APIs, bounded networking, structured errors, and multiple providers.</Description>
+    <PackageTags>IranSMS;sms;iran;persian;kavenegar;smsir;ippanel;ghasedak;melipayamak;bale;async;httpclient;gateway</PackageTags>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+    <PackageRequireLicenseAcceptance>true</PackageRequireLicenseAcceptance>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <RepositoryType>git</RepositoryType>
+    <RepositoryUrl>https://github.com/PedramDev/IranSMS</RepositoryUrl>
+    <PackageProjectUrl>https://github.com/PedramDev/IranSMS</PackageProjectUrl>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <Title>IranSMS</Title>
+    <PackageReleaseNotes>Initial public preview with six providers, bounded async networking, structured errors, telemetry, multi-targeting, and package validation.</PackageReleaseNotes>
+    <Copyright>Copyright © IranSMS contributors</Copyright>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Newtonsoft.Json" />
+    <PackageReference Include="System.Diagnostics.DiagnosticSource" />
+    <PackageReference Include="Microsoft.SourceLink.GitHub" PrivateAssets="All" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(TargetFramework)' == 'net462'">
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" PrivateAssets="All" />
+    <Reference Include="System.Net.Http" />
+  </ItemGroup>
+  
+  <ItemGroup>
+    <None Include="../../README.md" Pack="true" PackagePath="/" />
+    <None Include="../../README.fa.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+</Project>

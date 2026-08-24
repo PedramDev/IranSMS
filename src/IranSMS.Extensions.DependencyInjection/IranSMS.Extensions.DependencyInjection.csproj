@@ -1,0 +1,45 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <EnablePackageValidation>true</EnablePackageValidation>
+    <ApiCompatEnableRuleAttributesMustMatch>true</ApiCompatEnableRuleAttributesMustMatch>
+    <ApiCompatEnableRuleCannotChangeParameterName>true</ApiCompatEnableRuleCannotChangeParameterName>
+
+    <AssemblyName>IranSMS.Extensions.DependencyInjection</AssemblyName>
+    <RootNamespace>IranSMS.Extensions.DependencyInjection</RootNamespace>
+    <Product>IranSMS</Product>
+    <PackageId>IranSMS.Extensions.DependencyInjection</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>PedramDev</Authors>
+    <Description>Dependency injection, named-provider resolution, startup validation, and IHttpClientFactory integration for IranSMS.</Description>
+    <Title>IranSMS.Extensions.DependencyInjection</Title>
+    <PackageReleaseNotes>Initial public preview of the IranSMS dependency-injection integration.</PackageReleaseNotes>
+    <PackageTags>IranSMS;sms;iran;persian;dependency-injection;ihttpclientfactory;aspnetcore</PackageTags>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+    <PackageRequireLicenseAcceptance>true</PackageRequireLicenseAcceptance>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <RepositoryType>git</RepositoryType>
+    <RepositoryUrl>https://github.com/PedramDev/IranSMS</RepositoryUrl>
+    <PackageProjectUrl>https://github.com/PedramDev/IranSMS</PackageProjectUrl>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Http" />
+    <PackageReference Include="Microsoft.SourceLink.GitHub" PrivateAssets="All" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="../../README.md" Pack="true" PackagePath="/" />
+    <None Include="../../README.fa.md" Pack="true" PackagePath="/" />
+    <None Include="../../LICENSE" Pack="true" PackagePath="/" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\IranSMS\IranSMS.csproj" />
+  </ItemGroup>
+</Project>
