@@ -2,6 +2,7 @@ using System.Net;
 using System.Net.Http.Headers;
 using IranSMS.Abstractions;
 using IranSMS.Providers.Bale;
+using IranSMS.Providers.FarazSms;
 using IranSMS.Providers.Ghasedak;
 using IranSMS.Providers.IpPanel;
 using IranSMS.Providers.Kavenegar;
@@ -57,6 +58,12 @@ public sealed class ProviderContractFixtureTests
                 new BaleOptions { ApiKey = "test-key", BotId = 1 }, client),
             "bale",
             null);
+        await AssertAcceptedAsync(
+            "FarazSms/send-success.json",
+            client => new FarazSmsSmsProvider(
+                new FarazSmsOptions { ApiKey = "test-key", SenderNumber = "90008361" }, client),
+            "farazsms",
+            "6976329");
     }
 
     [Theory]

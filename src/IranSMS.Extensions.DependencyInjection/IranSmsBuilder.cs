@@ -10,6 +10,7 @@ using IranSMS.Providers.MeliPayamak;
 using IranSMS.Providers.SmsIr;
 using IranSMS.Providers.IpPanel;
 using IranSMS.Providers.Bale;
+using IranSMS.Providers.FarazSms;
 using IranSMS.Providers.Ghasedak;
 using IranSMS.Infrastructure;
 
@@ -79,6 +80,17 @@ namespace IranSMS.Extensions.DependencyInjection
         {
             return Add(name, configure, configureHttpClient, configureTransport, ValidateGhasedak, SnapshotGhasedak,
                 static (options, client, transport) => new GhasedakSmsProvider(options, client, transport));
+        }
+
+        /// <summary>Registers a named Faraz SMS provider.</summary>
+        public IranSMSBuilder AddFarazSms(
+            string name,
+            Action<FarazSmsOptions> configure,
+            Action<HttpClient>? configureHttpClient = null,
+            Action<SmsHttpClientOptions>? configureTransport = null)
+        {
+            return Add(name, configure, configureHttpClient, configureTransport, ValidateFarazSms, SnapshotFarazSms,
+                static (options, client, transport) => new FarazSmsSmsProvider(options, client, transport));
         }
 
         /// <summary>Registers a named Bale messenger provider.</summary>
@@ -234,6 +246,16 @@ namespace IranSMS.Extensions.DependencyInjection
             };
         }
 
+        private static FarazSmsOptions SnapshotFarazSms(FarazSmsOptions options)
+        {
+            return new FarazSmsOptions
+            {
+                ApiKey = options.ApiKey,
+                SenderNumber = options.SenderNumber,
+                BaseUrl = options.BaseUrl
+            };
+        }
+
         private static BaleOptions SnapshotBale(BaleOptions options)
         {
             return new BaleOptions
@@ -293,6 +315,13 @@ namespace IranSMS.Extensions.DependencyInjection
         {
             Require(options.ApiKey, nameof(options.ApiKey));
             Require(options.Agent, nameof(options.Agent));
+            ValidateEndpoint(options.BaseUrl, nameof(options.BaseUrl), transport.RequireHttps);
+        }
+
+        private static void ValidateFarazSms(FarazSmsOptions options, SmsHttpClientOptions transport)
+        {
+            Require(options.ApiKey, nameof(options.ApiKey));
+            Require(options.SenderNumber, nameof(options.SenderNumber));
             ValidateEndpoint(options.BaseUrl, nameof(options.BaseUrl), transport.RequireHttps);
         }
 

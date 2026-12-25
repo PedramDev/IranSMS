@@ -2,6 +2,7 @@ using System.Reflection;
 using Microsoft.Extensions.DependencyInjection;
 using IranSMS.Models;
 using IranSMS.Abstractions;
+using IranSMS.Providers.FarazSms;
 using IranSMS.Providers.Kavenegar;
 using IranSMS.Providers.SmsIr;
 
@@ -34,6 +35,24 @@ public sealed class DependencyInjectionTests
         Assert.IsType<KavenegarSmsProvider>(primary);
         Assert.IsType<SmsIrSmsProvider>(fallback);
         Assert.Same(primary, resolver.CreateClient("Primary").Provider);
+    }
+
+    [Fact]
+    public void Resolver_ResolvesNamedFarazSmsProvider()
+    {
+        var services = new ServiceCollection();
+        services.AddIranSMS(builder => builder.AddFarazSms("primary", options =>
+        {
+            options.ApiKey = "test-key";
+            options.SenderNumber = "90008361";
+        }));
+
+        using ServiceProvider serviceProvider = services.BuildServiceProvider(validateScopes: true);
+        ISmsProviderResolver resolver = serviceProvider.GetRequiredService<ISmsProviderResolver>();
+
+        ISmsProvider provider = resolver.GetRequiredProvider("primary");
+        Assert.IsType<FarazSmsSmsProvider>(provider);
+        Assert.Equal("farazsms", provider.Id);
     }
 
     [Fact]
@@ -98,6 +117,8 @@ public sealed class DependencyInjectionTests
 
         Assert.Throws<ArgumentException>(() => services.AddIranSMS(builder =>
             builder.AddKavenegar("primary", options => options.SenderNumber = "1000")));
+        Assert.Throws<ArgumentException>(() => services.AddIranSMS(builder =>
+            builder.AddFarazSms("farazsms", options => options.ApiKey = "test-key")));
         Assert.Throws<ArgumentOutOfRangeException>(() => services.AddIranSMS(builder =>
             builder.AddSmsIr("smsir", options =>
             {

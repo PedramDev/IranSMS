@@ -14,7 +14,7 @@
     <Version>1.0.0</Version>
     <Authors>PedramDev</Authors>
     <Description>A production-hardened, provider-neutral .NET SDK for Iranian SMS gateways with asynchronous APIs, bounded networking, structured errors, and multiple providers.</Description>
-    <PackageTags>IranSMS;sms;iran;persian;kavenegar;smsir;ippanel;ghasedak;melipayamak;bale;async;httpclient;gateway</PackageTags>
+    <PackageTags>IranSMS;sms;iran;persian;kavenegar;smsir;ippanel;ghasedak;melipayamak;farazsms;bale;async;httpclient;gateway</PackageTags>
     <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
     <PackageRequireLicenseAcceptance>true</PackageRequireLicenseAcceptance>
     <PackageReadmeFile>README.md</PackageReadmeFile>
