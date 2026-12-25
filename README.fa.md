@@ -39,6 +39,7 @@ dotnet add package IranSMS.Extensions.DependencyInjection 1.0.0
 - IPPanel
 - MeliPayamak
 - Ghasedak
+- Faraz SMS
 - Bale؛ پیام رسان است و SMS اپراتوری نیست
 
 درگاه های قدیمی SOAP تا زمان بررسی مستقل Endpoint، TLS و ساختار پاسخ، Supported اعلام نمی شوند.

@@ -1,6 +1,7 @@
 using IranSMS.Abstractions;
 using IranSMS.Models;
 using IranSMS.Providers.Bale;
+using IranSMS.Providers.FarazSms;
 using IranSMS.Providers.Ghasedak;
 using IranSMS.Providers.IpPanel;
 using IranSMS.Providers.Kavenegar;
@@ -79,9 +80,15 @@ public sealed class LiveSubmissionTests
                     ApiKey = Required("BALE_API_KEY"),
                     BotId = RequiredInt64("BALE_BOT_ID")
                 });
+            case "farazsms":
+                return new FarazSmsSmsProvider(new FarazSmsOptions
+                {
+                    ApiKey = Required("FARAZSMS_API_KEY"),
+                    SenderNumber = Required("FARAZSMS_SENDER_NUMBER")
+                });
             default:
                 throw new InvalidOperationException(
-                    "IranSMS_LIVE_PROVIDER must be smsir, kavenegar, ippanel, melipayamak, ghasedak, or bale.");
+                    "IranSMS_LIVE_PROVIDER must be smsir, kavenegar, ippanel, melipayamak, ghasedak, bale, or farazsms.");
         }
     }
 

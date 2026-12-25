@@ -1,6 +1,7 @@
 using System.Net.Http;
 using IranSMS.Abstractions;
 using IranSMS.Providers.Bale;
+using IranSMS.Providers.FarazSms;
 using IranSMS.Providers.Ghasedak;
 using IranSMS.Providers.Kavenegar;
 using IranSMS.Infrastructure;
@@ -56,6 +57,15 @@ namespace IranSMS
             SmsHttpClientOptions? httpOptions = null)
         {
             return new GhasedakSmsProvider(options, httpClient, httpOptions);
+        }
+
+        /// <summary>Creates a Faraz SMS provider.</summary>
+        public static ISmsProvider FarazSms(
+            FarazSmsOptions options,
+            HttpClient? httpClient = null,
+            SmsHttpClientOptions? httpOptions = null)
+        {
+            return new FarazSmsSmsProvider(options, httpClient, httpOptions);
         }
 
         /// <summary>Creates a Bale messenger provider.</summary>

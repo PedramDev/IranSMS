@@ -38,6 +38,7 @@ The `netstandard2.0` asset is the compatibility path for many .NET Framework, .N
 - IPPanel: normal SMS and pattern
 - MeliPayamak: normal SMS and BaseServiceNumber pattern
 - Ghasedak: bulk and NewOTP
+- Faraz SMS: simple SMS and pattern/OTP
 - Bale: phone-based messenger notification; not carrier SMS
 
 ## Direct usage
